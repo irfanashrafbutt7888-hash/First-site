@@ -1,0 +1,1551 @@
+
+raw
+Scottish kilt · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacTartan — Heritage Kilts of Scotland</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #080808;
+    --ink:     #111111;
+    --carbon:  #1c1c1c;
+    --graphite:#2a2a2a;
+    --steel:   #3d3d3d;
+    --iron:    #555555;
+    --ash:     #888888;
+    --mist:    #b0b0b0;
+    --silver:  #cccccc;
+    --white:   #f0eeea;
+    --accent:  #c8c8c8;   /* primary "bright" — soft white-silver */
+    --line:    rgba(255,255,255,0.08);
+  }
+ 
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+ 
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'EB Garamond',Georgia,serif;
+    overflow-x:hidden;
+  }
+ 
+  /* ─── grain overlay ─── */
+  body::after{
+    content:'';
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity:0.035;
+    pointer-events:none;
+    z-index:9999;
+  }
+ 
+  /* ══════════════════════════════════════
+     NAV
+  ══════════════════════════════════════ */
+  nav{
+    position:fixed;top:0;width:100%;z-index:500;
+    padding:1.6rem 5rem;
+    display:flex;justify-content:space-between;align-items:center;
+    transition:background 0.5s;
+  }
+  nav.scrolled{background:rgba(8,8,8,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+ 
+  .logo{
+    font-family:'Cinzel',serif;font-size:1.3rem;font-weight:900;
+    letter-spacing:0.18em;color:var(--white);text-decoration:none;
+  }
+  .logo em{font-style:normal;color:var(--ash);}
+ 
+  .nav-links{display:flex;gap:2.8rem;list-style:none;}
+  .nav-links a{
+    font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.28em;
+    text-transform:uppercase;color:var(--ash);text-decoration:none;
+    transition:color 0.3s;
+  }
+  .nav-links a:hover{color:var(--white);}
+ 
+  .nav-cta{
+    font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;
+    text-transform:uppercase;color:var(--black);background:var(--white);
+    padding:0.75rem 1.8rem;text-decoration:none;
+    transition:background 0.3s,color 0.3s;
+  }
+  .nav-cta:hover{background:var(--silver);color:var(--black);}
+ 
+  /* ══════════════════════════════════════
+     HERO SLIDER
+  ══════════════════════════════════════ */
+  .hero{
+    position:relative;height:100vh;overflow:hidden;
+  }
+ 
+  /* slides */
+  .slides{position:absolute;inset:0;}
+ 
+  .slide{
+    position:absolute;inset:0;opacity:0;
+    transition:opacity 1.2s cubic-bezier(0.4,0,0.2,1);
+    display:flex;align-items:center;
+  }
+  .slide.active{opacity:1;z-index:2;}
+  .slide.prev{opacity:0;z-index:1;}
+ 
+  /* slide backgrounds */
+  .slide-bg{
+    position:absolute;inset:0;
+    transition:transform 8s ease-out;
+  }
+  .slide.active .slide-bg{transform:scale(1.06);}
+ 
+  .bg-1{
+    background:
+      linear-gradient(135deg, #080808 0%, #1c1c1c 45%, #080808 100%);
+  }
+  .bg-2{
+    background:
+      linear-gradient(160deg, #0a0a0a 0%, #222 50%, #111 100%);
+  }
+  .bg-3{
+    background:
+      radial-gradient(ellipse at 70% 50%, #1c1c1c 0%, #080808 65%);
+  }
+ 
+  /* SVG plaid panels on slides */
+  .slide-plaid{
+    position:absolute;right:0;top:0;width:55%;height:100%;opacity:0.07;
+  }
+ 
+  /* slide content */
+  .slide-content{
+    position:relative;z-index:3;
+    padding:0 9rem;max-width:760px;
+  }
+ 
+  .slide-eyebrow{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.55em;text-transform:uppercase;
+    color:var(--ash);margin-bottom:2rem;
+    display:flex;align-items:center;gap:1.4rem;
+    opacity:0;transform:translateY(16px);
+    transition:opacity 0.7s 0.2s, transform 0.7s 0.2s;
+  }
+  .slide.active .slide-eyebrow{opacity:1;transform:translateY(0);}
+  .slide-eyebrow::before{content:'';width:36px;height:1px;background:var(--steel);}
+ 
+  .slide-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3rem,6.5vw,5.5rem);
+    font-weight:900;line-height:1.02;letter-spacing:-0.02em;
+    margin-bottom:1.8rem;
+    opacity:0;transform:translateY(24px);
+    transition:opacity 0.8s 0.4s, transform 0.8s 0.4s;
+  }
+  .slide.active .slide-title{opacity:1;transform:translateY(0);}
+  .slide-title em{font-style:italic;color:var(--mist);}
+ 
+  .slide-body{
+    font-size:1.1rem;line-height:1.85;
+    color:rgba(240,238,234,0.55);max-width:420px;
+    margin-bottom:3rem;font-style:italic;
+    opacity:0;transform:translateY(20px);
+    transition:opacity 0.7s 0.6s, transform 0.7s 0.6s;
+  }
+  .slide.active .slide-body{opacity:1;transform:translateY(0);}
+ 
+  .slide-actions{
+    display:flex;gap:2rem;align-items:center;
+    opacity:0;transform:translateY(16px);
+    transition:opacity 0.7s 0.8s, transform 0.7s 0.8s;
+  }
+  .slide.active .slide-actions{opacity:1;transform:translateY(0);}
+ 
+  .btn-white{
+    font-family:'Cinzel',serif;font-size:0.62rem;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--black);background:var(--white);
+    padding:1.1rem 2.8rem;text-decoration:none;
+    border:1px solid var(--white);transition:all 0.3s;
+  }
+  .btn-white:hover{background:transparent;color:var(--white);}
+ 
+  .btn-ghost{
+    font-family:'Cinzel',serif;font-size:0.62rem;
+    letter-spacing:0.28em;text-transform:uppercase;
+    color:var(--mist);text-decoration:none;
+    border-bottom:1px solid var(--steel);padding-bottom:3px;
+    transition:color 0.3s,border-color 0.3s;
+  }
+  .btn-ghost:hover{color:var(--white);border-color:var(--mist);}
+ 
+  /* decorative kilt-pleat graphic */
+  .slide-graphic{
+    position:absolute;right:6rem;top:50%;
+    transform:translateY(-50%);
+    width:320px;height:420px;
+    opacity:0;transition:opacity 1s 0.5s;
+    pointer-events:none;
+  }
+  .slide.active .slide-graphic{opacity:1;}
+ 
+  /* slider controls */
+  .slider-nav{
+    position:absolute;bottom:3.5rem;left:9rem;
+    display:flex;align-items:center;gap:1.2rem;z-index:10;
+  }
+ 
+  .dot{
+    width:28px;height:2px;
+    background:var(--steel);cursor:pointer;
+    transition:background 0.3s,width 0.4s;
+  }
+  .dot.active{background:var(--white);width:52px;}
+ 
+  .slider-arrows{
+    position:absolute;bottom:3.2rem;right:5rem;
+    display:flex;gap:1rem;z-index:10;
+  }
+ 
+  .arrow-btn{
+    width:48px;height:48px;
+    border:1px solid var(--steel);background:transparent;
+    color:var(--mist);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;transition:all 0.3s;
+  }
+  .arrow-btn:hover{border-color:var(--white);color:var(--white);background:rgba(255,255,255,0.04);}
+ 
+  /* slide counter */
+  .slide-counter{
+    position:absolute;right:5rem;top:50%;transform:translateY(-50%);
+    font-family:'Cinzel',serif;font-size:0.6rem;
+    letter-spacing:0.2em;color:var(--steel);
+    writing-mode:vertical-rl;z-index:10;
+  }
+  .slide-counter .current{color:var(--mist);font-size:0.8rem;}
+ 
+  /* vertical divider line */
+  .hero-line{
+    position:absolute;left:7rem;top:0;bottom:0;
+    width:1px;background:var(--line);z-index:4;
+  }
+ 
+  /* progress bar */
+  .progress-bar{
+    position:absolute;bottom:0;left:0;height:2px;
+    background:var(--white);z-index:10;
+    animation:progress 5s linear infinite;
+  }
+  @keyframes progress{
+    0%{width:0;}100%{width:100%;}
+  }
+ 
+  /* ══════════════════════════════════════
+     TICKER BAND
+  ══════════════════════════════════════ */
+  .ticker{
+    background:var(--carbon);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:1rem 0;overflow:hidden;
+  }
+  .ticker-track{
+    display:flex;gap:4rem;
+    animation:tickerMove 28s linear infinite;
+    white-space:nowrap;
+  }
+  @keyframes tickerMove{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  .ticker-track span{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.45em;text-transform:uppercase;color:var(--iron);
+  }
+  .ticker-track .dot-sep{color:var(--graphite);letter-spacing:0;}
+ 
+  /* ══════════════════════════════════════
+     COLLECTIONS
+  ══════════════════════════════════════ */
+  .collections{padding:8rem 5rem;background:var(--ink);}
+ 
+  .section-head{
+    display:flex;justify-content:space-between;
+    align-items:flex-end;margin-bottom:5rem;
+  }
+ 
+  .section-label{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.5em;text-transform:uppercase;
+    color:var(--iron);margin-bottom:1.2rem;
+  }
+ 
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,3.5vw,3rem);
+    font-weight:700;line-height:1.15;color:var(--white);
+  }
+ 
+  .section-link{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--ash);text-decoration:none;
+    border-bottom:1px solid var(--steel);
+    padding-bottom:3px;transition:color 0.3s;
+  }
+  .section-link:hover{color:var(--white);}
+ 
+  /* Collection slider */
+  .col-slider-wrap{position:relative;overflow:hidden;}
+ 
+  .col-track{
+    display:flex;gap:1.5rem;
+    transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+ 
+  .col-card{
+    min-width:calc(33.333% - 1rem);
+    border:1px solid var(--line);
+    overflow:hidden;cursor:pointer;
+    position:relative;flex-shrink:0;
+    transition:border-color 0.4s;
+  }
+  .col-card:hover{border-color:rgba(255,255,255,0.2);}
+ 
+  .col-card-img{
+    height:400px;overflow:hidden;position:relative;
+  }
+ 
+  .col-bg{
+    position:absolute;inset:0;
+    transition:transform 0.7s ease;
+  }
+  .col-card:hover .col-bg{transform:scale(1.04);}
+ 
+  /* unique card backgrounds */
+  .cbg-1{
+    background:linear-gradient(160deg,#161616 0%,#2a2a2a 100%);
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 3px,transparent 3px,transparent 18px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 3px,transparent 3px,transparent 18px);
+  }
+  .cbg-2{
+    background:linear-gradient(150deg,#111 0%,#222 50%,#111 100%);
+    background-image:
+      repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0,rgba(255,255,255,0.02) 1px,transparent 1px,transparent 14px);
+  }
+  .cbg-3{
+    background:radial-gradient(ellipse at 40% 40%,#222 0%,#0d0d0d 100%);
+  }
+  .cbg-4{
+    background:linear-gradient(135deg,#181818 0%,#2c2c2c 100%);
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,0.025) 0,rgba(255,255,255,0.025) 6px,transparent 6px,transparent 24px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,0.025) 0,rgba(255,255,255,0.025) 6px,transparent 6px,transparent 24px);
+  }
+  .cbg-5{
+    background:linear-gradient(170deg,#0c0c0c 0%,#1e1e1e 100%);
+  }
+ 
+  /* mini SVG kilt in card */
+  .card-kilt-wrap{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+ 
+  .col-card-body{
+    padding:2rem 2rem 2.5rem;
+    border-top:1px solid var(--line);
+  }
+ 
+  .col-tag{
+    font-family:'Cinzel',serif;font-size:0.52rem;
+    letter-spacing:0.4em;text-transform:uppercase;
+    color:var(--steel);margin-bottom:0.7rem;
+  }
+ 
+  .col-name{
+    font-family:'Playfair Display',serif;
+    font-size:1.25rem;font-weight:600;
+    color:var(--white);margin-bottom:0.4rem;
+  }
+ 
+  .col-desc{
+    font-size:0.9rem;font-style:italic;
+    color:var(--ash);margin-bottom:1.4rem;line-height:1.6;
+  }
+ 
+  .col-price{
+    font-family:'Cinzel',serif;font-size:0.68rem;
+    letter-spacing:0.12em;color:var(--mist);
+  }
+ 
+  /* col-slider arrows */
+  .col-arrows{
+    display:flex;gap:0.8rem;margin-top:3rem;
+  }
+  .col-arrow{
+    width:44px;height:44px;
+    border:1px solid var(--graphite);background:transparent;
+    color:var(--iron);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;transition:all 0.3s;
+  }
+  .col-arrow:hover{border-color:var(--silver);color:var(--white);}
+ 
+  /* ══════════════════════════════════════
+     ABOUT SPLIT
+  ══════════════════════════════════════ */
+  .about{
+    display:grid;grid-template-columns:1fr 1fr;
+  }
+ 
+  .about-visual{
+    position:relative;min-height:600px;overflow:hidden;
+    background:var(--carbon);
+  }
+ 
+  .about-plaid{
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 4px,transparent 4px,transparent 22px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 4px,transparent 4px,transparent 22px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,0.015) 0,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 44px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,0.015) 0,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 44px);
+  }
+ 
+  .about-year-stamp{
+    position:absolute;bottom:3rem;left:3rem;
+  }
+  .about-year{
+    font-family:'Playfair Display',serif;
+    font-size:5rem;font-weight:900;
+    color:rgba(255,255,255,0.06);
+    line-height:1;letter-spacing:-0.03em;
+  }
+  .about-year-label{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.45em;text-transform:uppercase;
+    color:var(--steel);margin-top:0.5rem;
+  }
+ 
+  /* big SVG kilt centred */
+  .about-kilt-wrap{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+ 
+  .about-text{
+    padding:7rem 6rem;
+    background:var(--ink);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+ 
+  .about-text p{
+    font-size:1.1rem;line-height:1.95;
+    color:rgba(240,238,234,0.62);margin-bottom:1.6rem;
+  }
+  .about-text p em{color:var(--silver);font-style:italic;}
+ 
+  .divider{
+    width:48px;height:1px;
+    background:var(--graphite);margin:2.5rem 0;
+  }
+ 
+  .stats{display:flex;gap:3.5rem;margin-top:3rem;}
+  .stat-n{
+    font-family:'Playfair Display',serif;
+    font-size:2.4rem;font-weight:700;color:var(--white);line-height:1;
+  }
+  .stat-l{
+    font-family:'Cinzel',serif;font-size:0.55rem;
+    letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--iron);margin-top:0.4rem;
+  }
+ 
+  /* ══════════════════════════════════════
+     TARTAN SWATCHES SLIDER
+  ══════════════════════════════════════ */
+  .tartans{
+    padding:8rem 5rem;
+    background:var(--black);
+    border-top:1px solid var(--line);
+  }
+ 
+  .tartans .section-head{margin-bottom:4rem;}
+ 
+  .swatch-track-wrap{overflow:hidden;}
+ 
+  .swatch-track{
+    display:flex;gap:1.5rem;
+    transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+ 
+  .swatch-card{
+    min-width:calc(20% - 1.2rem);flex-shrink:0;
+    cursor:pointer;transition:transform 0.35s;
+  }
+  .swatch-card:hover{transform:translateY(-8px);}
+ 
+  .swatch-box{
+    height:140px;
+    border:1px solid var(--line);
+    margin-bottom:1rem;
+    position:relative;overflow:hidden;
+  }
+ 
+  /* 5 greyscale tartan patterns */
+  .t1{background-color:#1a1a1a;background-image:
+    repeating-linear-gradient(0deg,#2d2d2d 0,#2d2d2d 5px,transparent 5px,transparent 18px,#444 18px,#444 20px,transparent 20px,transparent 36px),
+    repeating-linear-gradient(90deg,#2d2d2d 0,#2d2d2d 5px,transparent 5px,transparent 18px,#444 18px,#444 20px,transparent 20px,transparent 36px);}
+ 
+  .t2{background-color:#111;background-image:
+    repeating-linear-gradient(0deg,#333 0,#333 8px,transparent 8px,transparent 32px,#555 32px,#555 34px,transparent 34px,transparent 64px),
+    repeating-linear-gradient(90deg,#333 0,#333 8px,transparent 8px,transparent 32px,#555 32px,#555 34px,transparent 34px,transparent 64px);}
+ 
+  .t3{background-color:#0d0d0d;background-image:
+    repeating-linear-gradient(0deg,#222 0,#222 3px,transparent 3px,transparent 12px,#3a3a3a 12px,#3a3a3a 14px,transparent 14px,transparent 24px),
+    repeating-linear-gradient(90deg,#222 0,#222 3px,transparent 3px,transparent 12px,#3a3a3a 12px,#3a3a3a 14px,transparent 14px,transparent 24px);}
+ 
+  .t4{background-color:#181818;background-image:
+    repeating-linear-gradient(45deg,#282828 0,#282828 2px,transparent 2px,transparent 10px),
+    repeating-linear-gradient(-45deg,#282828 0,#282828 2px,transparent 2px,transparent 10px),
+    repeating-linear-gradient(0deg,#404040 0,#404040 1px,transparent 1px,transparent 30px),
+    repeating-linear-gradient(90deg,#404040 0,#404040 1px,transparent 1px,transparent 30px);}
+ 
+  .t5{background-color:#141414;background-image:
+    repeating-linear-gradient(0deg,#2a2a2a 0,#2a2a2a 10px,transparent 10px,transparent 40px,#1c1c1c 40px,#1c1c1c 42px,transparent 42px,transparent 80px),
+    repeating-linear-gradient(90deg,#2a2a2a 0,#2a2a2a 10px,transparent 10px,transparent 40px,#1c1c1c 40px,#1c1c1c 42px,transparent 42px,transparent 80px);}
+ 
+  .t6{background-color:#0f0f0f;background-image:
+    repeating-linear-gradient(0deg,#1e1e1e 0,#1e1e1e 4px,transparent 4px,transparent 20px,#303030 20px,#303030 22px,transparent 22px,transparent 40px,#252525 40px,#252525 44px,transparent 44px,transparent 80px),
+    repeating-linear-gradient(90deg,#1e1e1e 0,#1e1e1e 4px,transparent 4px,transparent 20px,#303030 20px,#303030 22px,transparent 22px,transparent 40px,#252525 40px,#252525 44px,transparent 44px,transparent 80px);}
+ 
+  .t7{background-color:#161616;background-image:
+    repeating-linear-gradient(0deg,#3a3a3a 0,#3a3a3a 2px,transparent 2px,transparent 8px),
+    repeating-linear-gradient(90deg,#3a3a3a 0,#3a3a3a 2px,transparent 2px,transparent 8px);}
+ 
+  .swatch-name{
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.25em;text-transform:uppercase;color:var(--iron);
+  }
+ 
+  .swatch-arrows{display:flex;gap:0.8rem;margin-top:2.5rem;}
+ 
+  /* ══════════════════════════════════════
+     TESTIMONIALS
+  ══════════════════════════════════════ */
+  .testimonials{
+    padding:8rem 5rem;
+    background:var(--carbon);
+    border-top:1px solid var(--line);
+  }
+ 
+  .testi-slider{position:relative;}
+ 
+  .testi-track{
+    display:flex;
+    transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+ 
+  .testi-card{
+    min-width:100%;padding:0 12rem;
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:8rem;align-items:center;
+  }
+ 
+  .testi-quote{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.4rem,2.5vw,2rem);
+    font-style:italic;line-height:1.6;
+    color:rgba(240,238,234,0.75);
+  }
+ 
+  .testi-quote::before{
+    content:'\201C';
+    font-size:5rem;color:var(--graphite);
+    line-height:0;vertical-align:-2rem;
+    margin-right:0.3rem;
+  }
+ 
+  .testi-author-block{}
+ 
+  .testi-monogram{
+    width:64px;height:64px;
+    border:1px solid var(--graphite);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:1.3rem;color:var(--mist);
+    margin-bottom:1.5rem;
+  }
+ 
+  .testi-name{
+    font-family:'Cinzel',serif;font-size:0.8rem;
+    letter-spacing:0.12em;color:var(--white);margin-bottom:0.3rem;
+  }
+  .testi-clan{
+    font-size:0.9rem;font-style:italic;color:var(--iron);
+    margin-bottom:2rem;
+  }
+ 
+  .testi-divider{
+    width:40px;height:1px;background:var(--graphite);margin-bottom:2rem;
+  }
+ 
+  .testi-location{
+    font-family:'Cinzel',serif;font-size:0.55rem;
+    letter-spacing:0.35em;text-transform:uppercase;color:var(--steel);
+  }
+ 
+  .testi-nav{
+    display:flex;align-items:center;gap:1.5rem;margin-top:5rem;
+    padding:0 12rem;
+  }
+  .testi-dot{
+    width:24px;height:1px;background:var(--graphite);cursor:pointer;
+    transition:all 0.3s;
+  }
+  .testi-dot.active{width:44px;background:var(--mist);}
+ 
+  /* ══════════════════════════════════════
+     PROCESS
+  ══════════════════════════════════════ */
+  .process{
+    padding:8rem 5rem;
+    background:var(--ink);
+    border-top:1px solid var(--line);
+  }
+ 
+  .process .section-head{margin-bottom:5rem;}
+ 
+  .process-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border:1px solid var(--line);
+  }
+ 
+  .process-step{
+    padding:3.5rem 2.5rem;
+    border-right:1px solid var(--line);
+    position:relative;
+    opacity:0;transform:translateY(20px);
+    transition:opacity 0.6s,transform 0.6s;
+  }
+  .process-step:last-child{border-right:none;}
+  .process-step.visible{opacity:1;transform:translateY(0);}
+ 
+  .step-n{
+    font-family:'Cinzel',serif;
+    font-size:3rem;font-weight:900;
+    color:rgba(255,255,255,0.04);
+    line-height:1;margin-bottom:1.5rem;
+  }
+ 
+  .step-title{
+    font-family:'Playfair Display',serif;
+    font-size:1.15rem;font-weight:600;
+    color:var(--white);margin-bottom:1rem;
+  }
+ 
+  .step-desc{
+    font-size:0.9rem;line-height:1.75;
+    color:var(--ash);font-style:italic;
+  }
+ 
+  .step-line{
+    position:absolute;bottom:0;left:0;
+    height:2px;width:0;background:var(--mist);
+    transition:width 1s 0.3s;
+  }
+  .process-step.visible .step-line{width:100%;}
+ 
+  /* ══════════════════════════════════════
+     TARTAN FINDER
+  ══════════════════════════════════════ */
+  .finder{
+    padding:9rem 5rem;
+    background:var(--black);
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+ 
+  .finder .section-title{margin-bottom:1.5rem;}
+ 
+  .finder > p{
+    font-size:1.05rem;font-style:italic;
+    color:var(--iron);max-width:440px;
+    margin:0 auto 4rem;line-height:1.8;
+  }
+ 
+  .finder-bar{
+    display:flex;max-width:580px;
+    margin:0 auto;
+    border:1px solid var(--graphite);overflow:hidden;
+  }
+ 
+  .finder-input{
+    flex:1;background:var(--carbon);border:none;
+    padding:1.2rem 2rem;
+    font-family:'EB Garamond',serif;font-size:1.05rem;
+    color:var(--white);outline:none;
+  }
+  .finder-input::placeholder{color:var(--steel);}
+ 
+  .finder-btn{
+    background:var(--white);border:none;
+    padding:1.2rem 2.4rem;
+    font-family:'Cinzel',serif;font-size:0.58rem;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--black);cursor:pointer;transition:background 0.3s;
+  }
+  .finder-btn:hover{background:var(--silver);}
+ 
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer{
+    background:var(--carbon);
+    border-top:1px solid var(--line);
+    padding:6rem 5rem 3rem;
+  }
+ 
+  .footer-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:5rem;padding-bottom:5rem;
+    border-bottom:1px solid var(--line);
+    margin-bottom:3rem;
+  }
+ 
+  .footer-brand-name{
+    font-family:'Cinzel',serif;font-size:1.3rem;font-weight:900;
+    letter-spacing:0.18em;color:var(--white);
+    display:block;margin-bottom:1.5rem;text-decoration:none;
+  }
+  .footer-brand-name em{font-style:normal;color:var(--ash);}
+ 
+  .footer-brand p{
+    font-size:0.92rem;line-height:1.8;
+    color:var(--steel);font-style:italic;max-width:260px;
+  }
+ 
+  .footer-col-h{
+    font-family:'Cinzel',serif;font-size:0.55rem;
+    letter-spacing:0.45em;text-transform:uppercase;
+    color:var(--graphite);margin-bottom:2rem;
+  }
+ 
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:0.85rem;}
+  .footer-col a{
+    font-size:0.88rem;font-style:italic;
+    color:var(--iron);text-decoration:none;transition:color 0.3s;
+  }
+  .footer-col a:hover{color:var(--mist);}
+ 
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .footer-copy{
+    font-family:'Cinzel',serif;font-size:0.55rem;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--graphite);
+  }
+  .footer-tagline{
+    font-size:0.88rem;font-style:italic;color:var(--steel);
+  }
+ 
+  /* ══════════════════════════════════════
+     REVEAL UTILITY
+  ══════════════════════════════════════ */
+  .reveal{
+    opacity:0;transform:translateY(28px);
+    transition:opacity 0.8s ease,transform 0.8s ease;
+  }
+  .reveal.visible{opacity:1;transform:translateY(0);}
+ 
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media(max-width:1100px){
+    nav{padding:1.4rem 2.5rem;}
+    .nav-links{gap:1.8rem;}
+    .slide-content{padding:0 5rem;}
+    .hero-line{left:4rem;}
+    .slider-nav{left:5rem;}
+    .collections{padding:6rem 3rem;}
+    .col-card{min-width:calc(50% - 0.75rem);}
+    .tartans{padding:6rem 3rem;}
+    .swatch-card{min-width:calc(33.333% - 1rem);}
+    .testimonials{padding:6rem 3rem;}
+    .testi-card{padding:0 3rem;gap:4rem;}
+    .testi-nav{padding:0 3rem;}
+    .process{padding:6rem 3rem;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .process-step:nth-child(2){border-right:none;}
+    .process-step:nth-child(3){border-right:1px solid var(--line);}
+    .about-text{padding:5rem 4rem;}
+    footer{padding:5rem 3rem 3rem;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:3rem;}
+  }
+ 
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none;}
+    .slide-content{padding:0 2.5rem;max-width:100%;}
+    .slide-graphic{display:none;}
+    .slide-counter{display:none;}
+    .hero-line{display:none;}
+    .slider-nav{left:2.5rem;}
+    .slider-arrows{right:2.5rem;}
+    .col-card{min-width:calc(100%);}
+    .about{grid-template-columns:1fr;}
+    .about-visual{min-height:350px;}
+    .testi-card{grid-template-columns:1fr;padding:0 1.5rem;gap:3rem;}
+    .testi-nav{padding:0 1.5rem;}
+    .process-grid{grid-template-columns:1fr;}
+    .process-step{border-right:none!important;border-bottom:1px solid var(--line);}
+    .swatch-card{min-width:calc(50% - 0.75rem);}
+    .finder{padding:5rem 2rem;}
+    .footer-grid{grid-template-columns:1fr;gap:2.5rem;}
+    .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+    .stats{flex-wrap:wrap;gap:2rem;}
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ── NAV ─────────────────────────────── -->
+<nav id="mainNav">
+  <a href="#" class="logo">Mac<em>Tartan</em></a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#craft">Our Craft</a></li>
+    <li><a href="#tartan">Tartan Finder</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Bespoke Commission</a>
+</nav>
+ 
+<!-- ══════════════════════════════════════
+     HERO SLIDER
+══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-line"></div>
+ 
+  <div class="slides" id="heroSlides">
+ 
+    <!-- SLIDE 1 -->
+    <div class="slide active" data-index="0">
+      <div class="slide-bg bg-1">
+        <!-- tartan grid -->
+        <svg class="slide-plaid" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="tp1" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+              <rect width="48" height="48" fill="none"/>
+              <rect x="0" y="0" width="10" height="48" fill="#fff" opacity="0.06"/>
+              <rect x="0" y="0" width="48" height="10" fill="#fff" opacity="0.06"/>
+              <rect x="14" y="0" width="2" height="48" fill="#fff" opacity="0.04"/>
+              <rect x="0" y="14" width="48" height="2" fill="#fff" opacity="0.04"/>
+              <rect x="30" y="0" width="18" height="48" fill="#fff" opacity="0.03"/>
+              <rect x="0" y="30" width="48" height="18" fill="#fff" opacity="0.03"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="800" fill="url(#tp1)"/>
+        </svg>
+      </div>
+ 
+      <!-- Main kilt SVG graphic -->
+      <svg class="slide-graphic" viewBox="0 0 260 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="sg1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#1a1a1a"/>
+            <rect x="0" y="0" width="6" height="20" fill="#2d2d2d"/>
+            <rect x="0" y="0" width="20" height="6" fill="#2d2d2d"/>
+            <rect x="8" y="0" width="2" height="20" fill="#404040" opacity="0.7"/>
+            <rect x="0" y="8" width="20" height="2" fill="#404040" opacity="0.7"/>
+          </pattern>
+        </defs>
+        <!-- Waistband -->
+        <rect x="15" y="0" width="230" height="32" fill="#111" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <rect x="15" y="9" width="230" height="2" fill="rgba(255,255,255,0.06)"/>
+        <rect x="15" y="21" width="230" height="2" fill="rgba(255,255,255,0.06)"/>
+        <!-- Buckle -->
+        <rect x="95" y="5" width="70" height="22" rx="2" fill="#2a2a2a" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+        <rect x="102" y="9" width="56" height="14" rx="1.5" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <line x1="130" y1="7" x2="130" y2="25" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+        <!-- Pleats -->
+        <rect x="15" y="32" width="230" height="340" fill="#0f0f0f"/>
+        <rect x="15" y="32" width="29" height="340" fill="url(#sg1)"/>
+        <rect x="43" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="45" y="32" width="29" height="340" fill="url(#sg1)" opacity="0.85"/>
+        <rect x="73" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="75" y="32" width="29" height="340" fill="url(#sg1)"/>
+        <rect x="103" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="105" y="32" width="29" height="340" fill="url(#sg1)" opacity="0.9"/>
+        <rect x="133" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="135" y="32" width="29" height="340" fill="url(#sg1)"/>
+        <rect x="163" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="165" y="32" width="29" height="340" fill="url(#sg1)" opacity="0.85"/>
+        <rect x="193" y="32" width="2" height="340" fill="rgba(0,0,0,0.5)"/>
+        <rect x="195" y="32" width="30" height="340" fill="url(#sg1)"/>
+        <!-- Front Apron -->
+        <rect x="65" y="32" width="130" height="340" fill="url(#sg1)" opacity="0.95"/>
+        <rect x="65" y="32" width="130" height="340" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <!-- Fringe -->
+        <g opacity="0.4" stroke="rgba(200,200,200,0.5)" stroke-width="0.6">
+          <line x1="17" y1="372" x2="17" y2="380"/><line x1="21" y1="372" x2="21" y2="378"/>
+          <line x1="25" y1="372" x2="25" y2="380"/><line x1="29" y1="372" x2="29" y2="377"/>
+          <line x1="33" y1="372" x2="33" y2="380"/><line x1="37" y1="372" x2="37" y2="378"/>
+          <line x1="67" y1="372" x2="67" y2="380"/><line x1="71" y1="372" x2="71" y2="378"/>
+          <line x1="75" y1="372" x2="75" y2="380"/><line x1="79" y1="372" x2="79" y2="377"/>
+          <line x1="83" y1="372" x2="83" y2="380"/><line x1="87" y1="372" x2="87" y2="378"/>
+          <line x1="91" y1="372" x2="91" y2="380"/><line x1="95" y1="372" x2="95" y2="377"/>
+          <line x1="99" y1="372" x2="99" y2="380"/><line x1="103" y1="372" x2="103" y2="378"/>
+          <line x1="107" y1="372" x2="107" y2="380"/><line x1="111" y1="372" x2="111" y2="377"/>
+          <line x1="115" y1="372" x2="115" y2="380"/><line x1="119" y1="372" x2="119" y2="378"/>
+          <line x1="123" y1="372" x2="123" y2="380"/><line x1="127" y1="372" x2="127" y2="377"/>
+          <line x1="131" y1="372" x2="131" y2="380"/><line x1="135" y1="372" x2="135" y2="378"/>
+          <line x1="139" y1="372" x2="139" y2="380"/><line x1="143" y1="372" x2="143" y2="377"/>
+          <line x1="147" y1="372" x2="147" y2="380"/><line x1="151" y1="372" x2="151" y2="378"/>
+          <line x1="155" y1="372" x2="155" y2="380"/><line x1="159" y1="372" x2="159" y2="377"/>
+          <line x1="163" y1="372" x2="163" y2="380"/><line x1="167" y1="372" x2="167" y2="378"/>
+          <line x1="171" y1="372" x2="171" y2="380"/><line x1="175" y1="372" x2="175" y2="377"/>
+          <line x1="179" y1="372" x2="179" y2="380"/><line x1="183" y1="372" x2="183" y2="378"/>
+          <line x1="187" y1="372" x2="187" y2="380"/><line x1="191" y1="372" x2="191" y2="377"/>
+          <line x1="195" y1="372" x2="195" y2="380"/><line x1="199" y1="372" x2="199" y2="378"/>
+          <line x1="203" y1="372" x2="203" y2="380"/><line x1="207" y1="372" x2="207" y2="377"/>
+          <line x1="211" y1="372" x2="211" y2="380"/><line x1="215" y1="372" x2="215" y2="378"/>
+          <line x1="219" y1="372" x2="219" y2="380"/><line x1="223" y1="372" x2="223" y2="377"/>
+          <line x1="227" y1="372" x2="227" y2="380"/><line x1="231" y1="372" x2="231" y2="378"/>
+          <line x1="235" y1="372" x2="235" y2="380"/><line x1="239" y1="372" x2="239" y2="377"/>
+          <line x1="243" y1="372" x2="243" y2="380"/>
+        </g>
+        <!-- Kilt pin -->
+        <ellipse cx="108" cy="220" rx="4" ry="11" fill="none" stroke="rgba(200,200,200,0.3)" stroke-width="1.2"/>
+        <line cx="108" x1="108" y1="209" x2="108" y2="236" stroke="rgba(200,200,200,0.2)" stroke-width="0.8"/>
+        <circle cx="108" cy="208" r="3.5" fill="none" stroke="rgba(200,200,200,0.35)" stroke-width="1"/>
+      </svg>
+ 
+      <div class="slide-content">
+        <p class="slide-eyebrow">Perth, Scotland · Est. 1847</p>
+        <h1 class="slide-title">Woven into<br><em>Highland</em><br>Legacy</h1>
+        <p class="slide-body">Each kilt is a living portrait of your clan — hand-stitched from pure Scottish wool, set in the colours of your ancestry.</p>
+        <div class="slide-actions">
+          <a href="#collections" class="btn-white">Explore Collections</a>
+          <a href="#tartan" class="btn-ghost">Find Your Tartan</a>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- SLIDE 2 -->
+    <div class="slide" data-index="1">
+      <div class="slide-bg bg-2"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Master Kiltmakers</p>
+        <h2 class="slide-title">Crafted by<br>Hand, Worn<br><em>with Pride</em></h2>
+        <p class="slide-body">Twenty-eight hand-set pleats, eight yards of pure new wool, and two days of quiet, devoted labour. There are no shortcuts in Perth.</p>
+        <div class="slide-actions">
+          <a href="#craft" class="btn-white">Our Craft</a>
+          <a href="#heritage" class="btn-ghost">Our Heritage</a>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- SLIDE 3 -->
+    <div class="slide" data-index="2">
+      <div class="slide-bg bg-3"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Bespoke Commission</p>
+        <h2 class="slide-title">Your Clan.<br>Your Colours.<br><em>Your Kilt.</em></h2>
+        <p class="slide-body">From the first measurement to the final pressing, every bespoke kilt is built around you — your lineage, your proportions, your story.</p>
+        <div class="slide-actions">
+          <a href="#" class="btn-white">Commission Now</a>
+          <a href="#tartan" class="btn-ghost">600+ Tartans</a>
+        </div>
+      </div>
+    </div>
+ 
+  </div><!-- /slides -->
+ 
+  <!-- Controls -->
+  <div class="slider-nav" id="heroDots">
+    <div class="dot active" data-slide="0"></div>
+    <div class="dot" data-slide="1"></div>
+    <div class="dot" data-slide="2"></div>
+  </div>
+ 
+  <div class="slider-arrows">
+    <button class="arrow-btn" id="heroPrev">&#8592;</button>
+    <button class="arrow-btn" id="heroNext">&#8594;</button>
+  </div>
+ 
+  <div class="slide-counter">
+    <span class="current" id="slideCountCurrent">01</span> / 03
+  </div>
+ 
+  <div class="progress-bar" id="heroProgress"></div>
+</section>
+ 
+<!-- ── TICKER ─────────────────────────────── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Hand Woven Pure Wool</span><span class="dot-sep">·</span>
+    <span>Perth, Scotland</span><span class="dot-sep">·</span>
+    <span>Seven Generations</span><span class="dot-sep">·</span>
+    <span>600+ Clan Tartans</span><span class="dot-sep">·</span>
+    <span>Bespoke Commissions</span><span class="dot-sep">·</span>
+    <span>Master Kiltmakers Since 1847</span><span class="dot-sep">·</span>
+    <span>Hand Woven Pure Wool</span><span class="dot-sep">·</span>
+    <span>Perth, Scotland</span><span class="dot-sep">·</span>
+    <span>Seven Generations</span><span class="dot-sep">·</span>
+    <span>600+ Clan Tartans</span><span class="dot-sep">·</span>
+    <span>Bespoke Commissions</span><span class="dot-sep">·</span>
+    <span>Master Kiltmakers Since 1847</span><span class="dot-sep">·</span>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     COLLECTIONS SLIDER
+══════════════════════════════════════ -->
+<section class="collections" id="collections">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-label">Our Collections</p>
+      <h2 class="section-title">Dressed for<br>the Highlands</h2>
+    </div>
+    <a href="#" class="section-link">View All</a>
+  </div>
+ 
+  <div class="col-slider-wrap">
+    <div class="col-track" id="colTrack">
+ 
+      <div class="col-card">
+        <div class="col-card-img">
+          <div class="col-bg cbg-1"></div>
+          <div class="card-kilt-wrap">
+            <!-- mini kilt icon -->
+            <svg viewBox="0 0 80 100" width="80" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+              <rect x="5" y="0" width="70" height="10" fill="#333"/>
+              <defs><pattern id="mk1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1a1a1a"/><rect x="0" y="0" width="3" height="8" fill="#2d2d2d"/><rect x="0" y="0" width="8" height="3" fill="#2d2d2d"/><rect x="3.5" y="0" width="1" height="8" fill="#444"/><rect x="0" y="3.5" width="8" height="1" fill="#444"/></defs>
+              <rect x="5" y="10" width="70" height="90" fill="url(#mk1)"/>
+              <line x1="18" y1="10" x2="18" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="28" y1="10" x2="28" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="38" y1="10" x2="38" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="48" y1="10" x2="48" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="58" y1="10" x2="58" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="68" y1="10" x2="68" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="col-card-body">
+          <p class="col-tag">Heritage · Bestseller</p>
+          <h3 class="col-name">The Black Watch</h3>
+          <p class="col-desc">Authoritative deep black with charcoal cross-hatch — the regiment's own tartan.</p>
+          <span class="col-price">From £485</span>
+        </div>
+      </div>
+ 
+      <div class="col-card">
+        <div class="col-card-img">
+          <div class="col-bg cbg-2"></div>
+          <div class="card-kilt-wrap">
+            <svg viewBox="0 0 80 100" width="80" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+              <rect x="5" y="0" width="70" height="10" fill="#222"/>
+              <defs><pattern id="mk2" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#111"/><rect x="0" y="0" width="4" height="10" fill="#222"/><rect x="0" y="0" width="10" height="4" fill="#222"/><rect x="5" y="0" width="2" height="10" fill="#333"/><rect x="0" y="5" width="10" height="2" fill="#333"/></defs>
+              <rect x="5" y="10" width="70" height="90" fill="url(#mk2)"/>
+              <line x1="18" y1="10" x2="18" y2="100" stroke="#000" stroke-width="1" opacity="0.5"/>
+              <line x1="30" y1="10" x2="30" y2="100" stroke="#000" stroke-width="1" opacity="0.5"/>
+              <line x1="42" y1="10" x2="42" y2="100" stroke="#000" stroke-width="1" opacity="0.5"/>
+              <line x1="54" y1="10" x2="54" y2="100" stroke="#000" stroke-width="1" opacity="0.5"/>
+              <line x1="66" y1="10" x2="66" y2="100" stroke="#000" stroke-width="1" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="col-card-body">
+          <p class="col-tag">Formal Collection</p>
+          <h3 class="col-name">Dress Grey</h3>
+          <p class="col-desc">Silver-grey ground with fine dark overstripe. Tailored for ceremonial occasions.</p>
+          <span class="col-price">From £520</span>
+        </div>
+      </div>
+ 
+      <div class="col-card">
+        <div class="col-card-img">
+          <div class="col-bg cbg-3"></div>
+          <div class="card-kilt-wrap">
+            <svg viewBox="0 0 80 100" width="80" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+              <rect x="5" y="0" width="70" height="10" fill="#2a2a2a"/>
+              <defs><pattern id="mk3" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#1c1c1c"/><rect x="0" y="0" width="5" height="12" fill="#262626"/><rect x="0" y="0" width="12" height="5" fill="#262626"/><rect x="6" y="0" width="3" height="12" fill="#323232"/><rect x="0" y="6" width="12" height="3" fill="#323232"/></defs>
+              <rect x="5" y="10" width="70" height="90" fill="url(#mk3)"/>
+              <line x1="20" y1="10" x2="20" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="32" y1="10" x2="32" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="44" y1="10" x2="44" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="56" y1="10" x2="56" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="68" y1="10" x2="68" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="col-card-body">
+          <p class="col-tag">Modern Cut</p>
+          <h3 class="col-name">Contemporary</h3>
+          <p class="col-desc">Slim silhouette, reduced pleating, urban proportions. Highland heritage, today's cut.</p>
+          <span class="col-price">From £340</span>
+        </div>
+      </div>
+ 
+      <div class="col-card">
+        <div class="col-card-img">
+          <div class="col-bg cbg-4"></div>
+          <div class="card-kilt-wrap">
+            <svg viewBox="0 0 80 100" width="80" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+              <rect x="5" y="0" width="70" height="10" fill="#1a1a1a"/>
+              <defs><pattern id="mk4" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#141414"/><rect x="0" y="0" width="6" height="16" fill="#1e1e1e"/><rect x="0" y="0" width="16" height="6" fill="#1e1e1e"/><rect x="8" y="0" width="1" height="16" fill="#282828"/><rect x="0" y="8" width="16" height="1" fill="#282828"/></defs>
+              <rect x="5" y="10" width="70" height="90" fill="url(#mk4)"/>
+              <line x1="18" y1="10" x2="18" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+              <line x1="28" y1="10" x2="28" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+              <line x1="38" y1="10" x2="38" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+              <line x1="48" y1="10" x2="48" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+              <line x1="58" y1="10" x2="58" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+              <line x1="68" y1="10" x2="68" y2="100" stroke="#000" stroke-width="1" opacity="0.45"/>
+            </svg>
+          </div>
+        </div>
+        <div class="col-card-body">
+          <p class="col-tag">Bespoke · Commission</p>
+          <h3 class="col-name">Clan Commission</h3>
+          <p class="col-desc">Your exact registered sett, your precise measurements. Crafted over six weeks.</p>
+          <span class="col-price">From £840</span>
+        </div>
+      </div>
+ 
+      <div class="col-card">
+        <div class="col-card-img">
+          <div class="col-bg cbg-5"></div>
+          <div class="card-kilt-wrap">
+            <svg viewBox="0 0 80 100" width="80" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+              <rect x="5" y="0" width="70" height="10" fill="#333"/>
+              <defs><pattern id="mk5" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#191919"/><rect x="0" y="0" width="7" height="14" fill="#212121"/><rect x="0" y="0" width="14" height="7" fill="#212121"/><rect x="4" y="0" width="2" height="14" fill="#2d2d2d"/><rect x="0" y="4" width="14" height="2" fill="#2d2d2d"/><rect x="10" y="0" width="4" height="14" fill="#181818"/><rect x="0" y="10" width="14" height="4" fill="#181818"/></defs>
+              <rect x="5" y="10" width="70" height="90" fill="url(#mk5)"/>
+              <line x1="17" y1="10" x2="17" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="27" y1="10" x2="27" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="37" y1="10" x2="37" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="47" y1="10" x2="47" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="57" y1="10" x2="57" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+              <line x1="67" y1="10" x2="67" y2="100" stroke="#000" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="col-card-body">
+          <p class="col-tag">Junior Collection</p>
+          <h3 class="col-name">Highland Junior</h3>
+          <p class="col-desc">All the craft and tradition of an adult kilt, scaled for young clan members.</p>
+          <span class="col-price">From £210</span>
+        </div>
+      </div>
+ 
+    </div><!-- /col-track -->
+  </div>
+ 
+  <div class="col-arrows">
+    <button class="col-arrow" id="colPrev">&#8592;</button>
+    <button class="col-arrow" id="colNext">&#8594;</button>
+  </div>
+</section>
+ 
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section class="about" id="heritage">
+  <div class="about-visual reveal">
+    <div class="about-plaid"></div>
+    <div class="about-kilt-wrap">
+      <svg viewBox="0 0 200 280" width="55%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="ak" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="#181818"/>
+            <rect x="0" y="0" width="5" height="18" fill="#242424"/>
+            <rect x="0" y="0" width="18" height="5" fill="#242424"/>
+            <rect x="7" y="0" width="2" height="18" fill="#303030"/>
+            <rect x="0" y="7" width="18" height="2" fill="#303030"/>
+            <rect x="12" y="0" width="6" height="18" fill="#1c1c1c"/>
+            <rect x="0" y="12" width="18" height="6" fill="#1c1c1c"/>
+          </pattern>
+        </defs>
+        <rect x="10" y="0" width="180" height="28" fill="#111" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <rect x="10" y="7" width="180" height="2" fill="rgba(255,255,255,0.05)"/>
+        <rect x="10" y="19" width="180" height="2" fill="rgba(255,255,255,0.05)"/>
+        <rect x="70" y="4" width="60" height="20" rx="2" fill="#222" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>
+        <line x1="100" y1="6" x2="100" y2="22" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="10" y="28" width="180" height="252" fill="#0d0d0d"/>
+        <rect x="10" y="28" width="25" height="252" fill="url(#ak)"/>
+        <rect x="34" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="36" y="28" width="25" height="252" fill="url(#ak)" opacity="0.88"/>
+        <rect x="60" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="62" y="28" width="25" height="252" fill="url(#ak)"/>
+        <rect x="86" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="88" y="28" width="25" height="252" fill="url(#ak)" opacity="0.88"/>
+        <rect x="112" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="114" y="28" width="25" height="252" fill="url(#ak)"/>
+        <rect x="138" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="140" y="28" width="25" height="252" fill="url(#ak)" opacity="0.88"/>
+        <rect x="164" y="28" width="2" height="252" fill="rgba(0,0,0,0.5)"/>
+        <rect x="166" y="28" width="24" height="252" fill="url(#ak)"/>
+        <!-- apron -->
+        <rect x="55" y="28" width="90" height="252" fill="url(#ak)" opacity="0.95"/>
+        <rect x="55" y="28" width="90" height="252" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+        <!-- fringe -->
+        <g stroke="rgba(180,180,180,0.25)" stroke-width="0.5" opacity="0.7">
+          <line x1="12" y1="280" x2="12" y2="288"/><line x1="16" y1="280" x2="16" y2="286"/>
+          <line x1="20" y1="280" x2="20" y2="288"/><line x1="24" y1="280" x2="24" y2="285"/>
+          <line x1="28" y1="280" x2="28" y2="288"/>
+          <line x1="57" y1="280" x2="57" y2="288"/><line x1="61" y1="280" x2="61" y2="286"/>
+          <line x1="65" y1="280" x2="65" y2="288"/><line x1="69" y1="280" x2="69" y2="285"/>
+          <line x1="73" y1="280" x2="73" y2="288"/><line x1="77" y1="280" x2="77" y2="286"/>
+          <line x1="81" y1="280" x2="81" y2="288"/><line x1="85" y1="280" x2="85" y2="285"/>
+          <line x1="89" y1="280" x2="89" y2="288"/><line x1="93" y1="280" x2="93" y2="286"/>
+          <line x1="97" y1="280" x2="97" y2="288"/><line x1="101" y1="280" x2="101" y2="285"/>
+          <line x1="105" y1="280" x2="105" y2="288"/><line x1="109" y1="280" x2="109" y2="286"/>
+          <line x1="113" y1="280" x2="113" y2="288"/><line x1="117" y1="280" x2="117" y2="285"/>
+          <line x1="121" y1="280" x2="121" y2="288"/><line x1="125" y1="280" x2="125" y2="286"/>
+          <line x1="129" y1="280" x2="129" y2="288"/><line x1="133" y1="280" x2="133" y2="285"/>
+          <line x1="137" y1="280" x2="137" y2="288"/><line x1="141" y1="280" x2="141" y2="286"/>
+          <line x1="145" y1="280" x2="145" y2="288"/>
+          <line x1="166" y1="280" x2="166" y2="288"/><line x1="170" y1="280" x2="170" y2="286"/>
+          <line x1="174" y1="280" x2="174" y2="288"/><line x1="178" y1="280" x2="178" y2="285"/>
+          <line x1="182" y1="280" x2="182" y2="288"/><line x1="186" y1="280" x2="186" y2="286"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-year-stamp">
+      <div class="about-year">1847</div>
+      <div class="about-year-label">Est. Perth, Scotland</div>
+    </div>
+  </div>
+ 
+  <div class="about-text reveal">
+    <p class="section-label">Our Heritage</p>
+    <h2 class="section-title">Seven Generations<br>of <em>Kiltmaking Mastery</em></h2>
+    <div class="divider"></div>
+    <p>In 1847, Alistair MacTartan set his loom in the shadow of the Grampian mountains and wove the first of what would become thousands of kilts — each one a declaration of <em>identity, heritage, and pride</em>.</p>
+    <p>Today, his descendants carry the same traditions forward, combining centuries-old Highland craft with the finest pure new wool from Scottish mills. Every pleat is hand-set. Every stitch is intentional. Every kilt is made to last a lifetime.</p>
+    <div class="stats">
+      <div>
+        <div class="stat-n">600+</div>
+        <div class="stat-l">Clan Tartans</div>
+      </div>
+      <div>
+        <div class="stat-n">177</div>
+        <div class="stat-l">Years of Craft</div>
+      </div>
+      <div>
+        <div class="stat-n">12k+</div>
+        <div class="stat-l">Kilts Created</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════════════════════════════
+     TARTAN SWATCHES SLIDER
+══════════════════════════════════════ -->
+<section class="tartans" id="tartan">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-label">The Tartan Registry</p>
+      <h2 class="section-title">Browse<br>Our Swatches</h2>
+    </div>
+    <a href="#" class="section-link">All 600+ Tartans</a>
+  </div>
+ 
+  <div class="swatch-track-wrap">
+    <div class="swatch-track" id="swatchTrack">
+      <div class="swatch-card"><div class="swatch-box t1"></div><p class="swatch-name">Black Watch</p></div>
+      <div class="swatch-card"><div class="swatch-box t2"></div><p class="swatch-name">Gun Club</p></div>
+      <div class="swatch-card"><div class="swatch-box t3"></div><p class="swatch-name">Shadow Plaid</p></div>
+      <div class="swatch-card"><div class="swatch-box t4"></div><p class="swatch-name">Overcheck</p></div>
+      <div class="swatch-card"><div class="swatch-box t5"></div><p class="swatch-name">Dress Grey</p></div>
+      <div class="swatch-card"><div class="swatch-box t6"></div><p class="swatch-name">Herringbone</p></div>
+      <div class="swatch-card"><div class="swatch-box t7"></div><p class="swatch-name">Micro Plaid</p></div>
+    </div>
+  </div>
+ 
+  <div class="swatch-arrows">
+    <button class="col-arrow" id="swatchPrev">&#8592;</button>
+    <button class="col-arrow" id="swatchNext">&#8594;</button>
+  </div>
+ 
+  <!-- Finder -->
+  <div style="margin-top:5rem;text-align:center;">
+    <p class="section-label" style="margin-bottom:1rem;">Find Your Clan</p>
+    <div class="finder-bar">
+      <input type="text" class="finder-input" placeholder="Enter surname or clan name…" id="clanInput"/>
+      <button class="finder-btn" onclick="searchClan()">Search</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════════════════════════════
+     PROCESS
+══════════════════════════════════════ -->
+<section class="process" id="craft">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-label">The Art of the Kilt</p>
+      <h2 class="section-title">Crafted by Hand,<br><em>Worn with Pride</em></h2>
+    </div>
+  </div>
+ 
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-n">I</div>
+      <h3 class="step-title">Tartan Selection</h3>
+      <p class="step-desc">We trace your lineage through the Scottish Tartan Registry to identify your clan's unique sett — the precise sequence of colours and widths.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">II</div>
+      <h3 class="step-title">Pure Wool Weaving</h3>
+      <p class="step-desc">Eight to ten yards of pure new wool are woven at our partner mills in Selkirk, using century-old shuttle looms.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">III</div>
+      <h3 class="step-title">Hand Pleating</h3>
+      <p class="step-desc">Twenty-eight to forty pleats are hand-set and stitched across two full days, pleated to sett so pattern flows seamlessly.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">IV</div>
+      <h3 class="step-title">Finishing & Pressing</h3>
+      <p class="step-desc">The finished kilt is pressed under a heavy iron over damp cloth, setting crisp pleats sharp enough to last decades.</p>
+      <div class="step-line"></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════════════════════════════
+     TESTIMONIALS SLIDER
+══════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="section-head reveal" style="margin-bottom:4rem;">
+    <div>
+      <p class="section-label">From Our Customers</p>
+      <h2 class="section-title">Worn Across<br>the World</h2>
+    </div>
+  </div>
+ 
+  <div class="testi-slider">
+    <div class="testi-track" id="testiTrack">
+ 
+      <div class="testi-card">
+        <blockquote class="testi-quote">Wearing my MacGregor tartan for the first time was genuinely moving. The craftsmanship is extraordinary — every pleat perfect, the wool heavy and rich. This is not a costume; it is an heirloom.</blockquote>
+        <div class="testi-author-block">
+          <div class="testi-monogram">RG</div>
+          <p class="testi-name">Robert MacGregor</p>
+          <p class="testi-clan">Clan MacGregor</p>
+          <div class="testi-divider"></div>
+          <p class="testi-location">Edinburgh, Scotland</p>
+        </div>
+      </div>
+ 
+      <div class="testi-card">
+        <blockquote class="testi-quote">I had a bespoke kilt made for my wedding in Glencoe. MacTartan handled everything — from finding our clan sett to the final delivery. It brought tears to my father's eyes when he first saw it.</blockquote>
+        <div class="testi-author-block">
+          <div class="testi-monogram">JC</div>
+          <p class="testi-name">James Campbell</p>
+          <p class="testi-clan">Clan Campbell</p>
+          <div class="testi-divider"></div>
+          <p class="testi-location">Glasgow, Scotland</p>
+        </div>
+      </div>
+ 
+      <div class="testi-card">
+        <blockquote class="testi-quote">I am Scottish-Australian, three generations removed. Finding my Buchanan tartan and having it made by hand in Perth connected me to something I thought was lost forever. Truly indescribable.</blockquote>
+        <div class="testi-author-block">
+          <div class="testi-monogram">AB</div>
+          <p class="testi-name">Andrew Buchanan</p>
+          <p class="testi-clan">Clan Buchanan</p>
+          <div class="testi-divider"></div>
+          <p class="testi-location">Melbourne, Australia</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <div class="testi-nav" id="testiNav">
+    <div class="testi-dot active" data-t="0"></div>
+    <div class="testi-dot" data-t="1"></div>
+    <div class="testi-dot" data-t="2"></div>
+  </div>
+</section>
+ 
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-brand-name">Mac<em>Tartan</em></a>
+      <p>Makers of the finest Highland kilts since 1847. Woven in Scotland, worn across the world.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-h">Collections</p>
+      <ul>
+        <li><a href="#">Ready-to-Wear</a></li>
+        <li><a href="#">Bespoke Commission</a></li>
+        <li><a href="#">Clan Tartans</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-h">Heritage</p>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Kiltmakers</a></li>
+        <li><a href="#">Tartan Registry</a></li>
+        <li><a href="#">The Wool</a></li>
+        <li><a href="#">Visit Perth</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-h">Contact</p>
+      <ul>
+        <li><a href="#">Perth Workshop</a></li>
+        <li><a href="#">Bespoke Enquiries</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">Trade Orders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 MacTartan · Perth, Scotland · All Rights Reserved</p>
+    <p class="footer-tagline"><em>"Woven for eternity, worn with pride."</em></p>
+  </div>
+</footer>
+ 
+<script>
+// ── NAV scroll ─────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+ 
+// ── HERO SLIDER ─────────────────
+let heroIdx = 0;
+const heroSlides = document.querySelectorAll('.slide');
+const heroDots   = document.querySelectorAll('#heroDots .dot');
+const heroCounter = document.getElementById('slideCountCurrent');
+let heroTimer;
+ 
+function goHero(idx) {
+  heroSlides[heroIdx].classList.remove('active');
+  heroSlides[heroIdx].classList.add('prev');
+  setTimeout(() => heroSlides[heroIdx < heroSlides.length - 1 ? heroIdx : idx].classList.remove('prev'), 1300);
+  heroIdx = (idx + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIdx].classList.add('active');
+  heroDots.forEach((d,i) => d.classList.toggle('active', i === heroIdx));
+  heroCounter.textContent = String(heroIdx + 1).padStart(2,'0');
+  // reset progress
+  const pb = document.getElementById('heroProgress');
+  pb.style.animation = 'none';
+  void pb.offsetWidth;
+  pb.style.animation = '';
+}
+ 
+function nextHero(){ goHero(heroIdx + 1); }
+function prevHero(){ goHero(heroIdx - 1); }
+ 
+document.getElementById('heroNext').addEventListener('click', () => { clearInterval(heroTimer); nextHero(); heroTimer = setInterval(nextHero, 5000); });
+document.getElementById('heroPrev').addEventListener('click', () => { clearInterval(heroTimer); prevHero(); heroTimer = setInterval(nextHero, 5000); });
+heroDots.forEach(d => d.addEventListener('click', () => { clearInterval(heroTimer); goHero(+d.dataset.slide); heroTimer = setInterval(nextHero, 5000); }));
+ 
+heroTimer = setInterval(nextHero, 5000);
+ 
+// ── COLLECTIONS SLIDER ─────────
+let colIdx = 0;
+const colTrack = document.getElementById('colTrack');
+const COL_VISIBLE = window.innerWidth > 1100 ? 3 : window.innerWidth > 768 ? 2 : 1;
+ 
+function colCardWidth(){
+  const cards = colTrack.querySelectorAll('.col-card');
+  return cards[0] ? cards[0].offsetWidth + 24 : 0; // 24 = gap in px (1.5rem)
+}
+ 
+function moveCol(dir){
+  const cards = colTrack.querySelectorAll('.col-card');
+  const max = cards.length - (window.innerWidth > 1100 ? 3 : window.innerWidth > 768 ? 2 : 1);
+  colIdx = Math.max(0, Math.min(colIdx + dir, max));
+  colTrack.style.transform = `translateX(-${colIdx * colCardWidth()}px)`;
+}
+ 
+document.getElementById('colNext').addEventListener('click', () => moveCol(1));
+document.getElementById('colPrev').addEventListener('click', () => moveCol(-1));
+ 
+// ── TARTAN SWATCHES SLIDER ─────
+let swIdx = 0;
+const swTrack = document.getElementById('swatchTrack');
+ 
+function swCardWidth(){
+  const c = swTrack.querySelectorAll('.swatch-card');
+  return c[0] ? c[0].offsetWidth + 24 : 0;
+}
+ 
+function moveSwatch(dir){
+  const cards = swTrack.querySelectorAll('.swatch-card');
+  const vis = window.innerWidth > 1100 ? 5 : window.innerWidth > 768 ? 3 : 2;
+  const max = cards.length - vis;
+  swIdx = Math.max(0, Math.min(swIdx + dir, max));
+  swTrack.style.transform = `translateX(-${swIdx * swCardWidth()}px)`;
+}
+ 
+document.getElementById('swatchNext').addEventListener('click', () => moveSwatch(1));
+document.getElementById('swatchPrev').addEventListener('click', () => moveSwatch(-1));
+ 
+// ── TESTIMONIALS SLIDER ─────────
+let testiIdx = 0;
+const testiTrack = document.getElementById('testiTrack');
+const testiDots  = document.querySelectorAll('.testi-dot');
+ 
+function goTesti(idx){
+  testiIdx = (idx + 3) % 3;
+  testiTrack.style.transform = `translateX(-${testiIdx * 100}%)`;
+  testiDots.forEach((d,i) => d.classList.toggle('active', i === testiIdx));
+}
+ 
+testiDots.forEach(d => d.addEventListener('click', () => goTesti(+d.dataset.t)));
+ 
+// auto-advance testimonials
+setInterval(() => goTesti(testiIdx + 1), 6000);
+ 
+// ── SCROLL REVEAL ─────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+ 
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+ 
+// process steps stagger
+const stepObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const steps = e.target.querySelectorAll('.process-step');
+      steps.forEach((s,i) => setTimeout(() => s.classList.add('visible'), i * 180));
+      stepObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+ 
+const pg = document.querySelector('.process-grid');
+if(pg) stepObs.observe(pg);
+ 
+// ── CLAN SEARCH ─────────────────
+function searchClan(){
+  const v = document.getElementById('clanInput').value.trim();
+  if(!v) return;
+  alert(`Searching the Scottish Tartan Registry for "${v}"…\n\nIn a live implementation this would query 600+ registered clan and family tartans.`);
+}
+document.getElementById('clanInput').addEventListener('keydown', e => { if(e.key==='Enter') searchClan(); });
+</script>
+</body>
+</html>
